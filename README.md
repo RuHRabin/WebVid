@@ -41,7 +41,7 @@ Then open http://localhost:8000. You can also open the HTML files directly in a 
 
 ## Author
 
-Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). Want generative visuals or an interactive page like this? See the [services](https://ruhrbin.site/#services).
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [GitHub](https://github.com/RuHRabin), [X](https://x.com/RuHRabin)).
 
 ## License
 
