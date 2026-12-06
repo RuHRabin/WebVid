@@ -4,8 +4,26 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="color-scheme" content="dark"/>
-<title>SIGNAL — a film synthesized in your browser</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0c0e'/><circle cx='16' cy='16' r='6' fill='%23d99a4e'/></svg>"/>
+<title>SIGNAL – a 24-second film synthesized in your browser | WebVid</title>
+<meta name="description" content="SIGNAL is a 24-second widescreen film made entirely in code: every frame is drawn on a canvas, the score is synthesized with Web Audio, and you can export it as a real .webm video in your browser. By Rakib Ul Hasan Rabin."/>
+<meta name="author" content="Rakib Ul Hasan Rabin"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://ruhrbin.site/WebVid/"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="WebVid"/>
+<meta property="og:title" content="SIGNAL – a film synthesized in your browser"/>
+<meta property="og:description" content="A 24-second film made entirely in code, with a live Web Audio score. Scrub the timeline or export it as a .webm."/>
+<meta property="og:url" content="https://ruhrbin.site/WebVid/"/>
+<meta property="og:image" content="https://ruhrbin.site/WebVid/og-signal.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="SIGNAL, a film synthesized in the browser: a widescreen frame of a sunset over hills with a play timeline and an Export .webm button"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://ruhrbin.site/WebVid/og-signal.jpg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://ruhrbin.site/WebVid/#signal","name":"SIGNAL","genre":"Generative film","timeRequired":"PT24S","url":"https://ruhrbin.site/WebVid/","description":"SIGNAL is a 24-second widescreen film made entirely in code: every frame is drawn on a canvas, the score is synthesized with Web Audio, and you can export it as a real .webm video in your browser. By Rakib Ul Hasan Rabin.","image":"https://ruhrbin.site/WebVid/og-signal.jpg","author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","isPartOf":{"@type":"CreativeWorkSeries","name":"WebVid","url":"https://ruhrbin.site/WebVid/","codeRepository":"https://github.com/RuHRabin/WebVid"}},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","jobTitle":"Python & Web Developer, AI Builder","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -47,7 +65,11 @@ h1 .dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background
 .transport{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-top:0;background:var(--panel);padding:12px 14px;min-height:60px;user-select:none}
 .tbtn{width:36px;height:36px;flex:none;display:grid;place-items:center;background:none;border:1px solid transparent;color:var(--ink);cursor:pointer;transition:border-color .2s}
 .tbtn:hover{border-color:var(--line)}
-.tbtn svg{display:block}
+.tbtn .ic{display:block}
+/* icons: WebP alpha masks filled with the text colour (no SVG) */
+.ic{display:block;flex:none;width:var(--w);height:var(--h);background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic-play-big{--m:url("assets/icons/play-big.webp")}.ic-play{--m:url("assets/icons/play.webp")}.ic-pause{--m:url("assets/icons/pause.webp")}
+.ic-vol{--m:url("assets/icons/vol.webp")}.ic-mute{--m:url("assets/icons/mute.webp")}
 #btnPlay .i-pause{display:none}
 body.is-playing #btnPlay .i-play{display:none}
 body.is-playing #btnPlay .i-pause{display:block}
@@ -106,7 +128,7 @@ footer b{color:var(--dim);font-weight:500}
     <canvas id="screen" width="1600" height="670" aria-label="Film: SIGNAL">Your browser cannot display canvas.</canvas>
     <button id="bigPlay" class="bigplay" aria-label="Play the film">
       <span class="bp-ring">
-        <svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2l16 10L2 22z" fill="currentColor"/></svg>
+        <i class="ic ic-play-big " style="--w:20px;--h:24px" aria-hidden="true"></i>
       </span>
       <span class="bp-cap" id="bpCap">PLAY · 24 SECONDS · SOUND ON</span>
     </button>
@@ -115,8 +137,8 @@ footer b{color:var(--dim);font-weight:500}
 
   <div class="transport">
     <button id="btnPlay" class="tbtn" aria-label="Play or pause">
-      <svg class="i-play" width="15" height="15" viewBox="0 0 16 16"><path d="M4.5 2.6v10.8L13.6 8z" fill="currentColor"/></svg>
-      <svg class="i-pause" width="15" height="15" viewBox="0 0 16 16"><path d="M4.2 3h2.7v10H4.2zM9.1 3h2.7v10H9.1z" fill="currentColor"/></svg>
+      <i class="ic ic-play i-play" style="--w:15px;--h:15px" aria-hidden="true"></i>
+      <i class="ic ic-pause i-pause" style="--w:15px;--h:15px" aria-hidden="true"></i>
     </button>
     <div class="tc"><span id="tcNow">00:00.0</span><em>/</em><span id="tcEnd">00:24.0</span></div>
     <div class="timeline" id="timeline" role="slider" aria-label="Film timeline" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" tabindex="0">
@@ -126,8 +148,8 @@ footer b{color:var(--dim);font-weight:500}
       <div class="tl-tip mono" id="tlTip"></div>
     </div>
     <button id="btnMute" class="tbtn" aria-label="Mute monitor">
-      <svg class="i-vol" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.6L9 3.2v9.6L5.1 10H2.5z" fill="currentColor"/><path d="M11 5.6a3.4 3.4 0 010 4.8M12.8 3.9a6 6 0 010 8.2" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
-      <svg class="i-mute" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.6L9 3.2v9.6L5.1 10H2.5z" fill="currentColor"/><path d="M11 6.1l3.6 3.8M14.6 6.1L11 9.9" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <i class="ic ic-vol i-vol" style="--w:16px;--h:16px" aria-hidden="true"></i>
+      <i class="ic ic-mute i-mute" style="--w:16px;--h:16px" aria-hidden="true"></i>
     </button>
     <span class="tsep"></span>
     <button id="btnExport" class="export">EXPORT .WEBM</button>
