@@ -1,0 +1,40 @@
+name: Build WebVid index
+
+# Rebuilds works.json (the list the index page draws) whenever pages change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "**/preview.*"
+      - "**/og.*"
+      - ".github/scripts/build_index.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webvid-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build works.json
+        run: python3 .github/scripts/build_index.py
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- works.json && git ls-files --error-unmatch works.json >/dev/null 2>&1; then
+            echo "works.json is up to date"; exit 0
+          fi
+          git config user.name "webvid-index[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add works.json
+          git commit -m "Update works.json index"
+          git push

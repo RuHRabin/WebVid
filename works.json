@@ -1,0 +1,46 @@
+{
+  "generated": true,
+  "count": 4,
+  "works": [
+    {
+      "href": "signal.html",
+      "kind": "page",
+      "title": "SIGNAL",
+      "tagline": "a 24-second film synthesized in your browser",
+      "description": "SIGNAL is a 24-second film made entirely in code: canvas frames, a Web Audio score, and a real .webm export, all generated live in your browser.",
+      "image": "assets/covers/signal.jpg",
+      "tag": "FILM · 00:24",
+      "order": 1.0
+    },
+    {
+      "href": "ANATOMY OF A STORY/",
+      "kind": "folder",
+      "title": "Anatomy of a Story",
+      "tagline": "",
+      "description": "A 50-second visual essay made in code: a glowing book dissolves into ink, a tension arc, character constellations and symbols, with a live Web Audio score.",
+      "image": "assets/covers/anatomy-of-a-story.jpg",
+      "tag": "ESSAY · 00:50",
+      "order": 2.0
+    },
+    {
+      "href": "0.html",
+      "kind": "page",
+      "title": "Heartstring Studio",
+      "tagline": "Turn a Story into a Video",
+      "description": "Turn a short story into a real video with music in your browser: add a title and dedication, pick length and resolution, then record. Nothing is uploaded.",
+      "image": "og-heartstring.jpg",
+      "tag": "STUDIO · TOOL",
+      "order": 3.0
+    },
+    {
+      "href": "nostalgia.html",
+      "kind": "page",
+      "title": "Nostalgic Memory",
+      "tagline": "A Generative VHS Tape from 1997",
+      "description": "A generative VHS-tape memory from 1997: grainy, colour-shifted visuals and sound made live in your browser with Canvas and Web Audio. Insert the cassette.",
+      "image": "assets/covers/nostalgia.jpg",
+      "tag": "VHS · 1997",
+      "order": 4.0
+    }
+  ]
+}
