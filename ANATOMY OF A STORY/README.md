@@ -1,7 +1,6 @@
 # ANATOMY OF A STORY
 
-## And you can see the output.
-## I gave this prompt to GPT-6.3 Astra:
+### I gave this prompt to GPT-6.3 Astra:
 
 `` A 50-second cinematic visual essay depicting the deep analysis of a story unfolding in real time. Dark, atmospheric studio lighting with moody teal and amber color grading, shot on 35mm anamorphic lens with shallow depth of field and subtle film grain.
 0:00–0:10 (The Hook & Ingestion): Slow dolly-in through a dim, quiet room toward pages of a story illuminating in mid-air; single words and lines dissolve into glowing translucent ink streams floating in dark space.
